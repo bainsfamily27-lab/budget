@@ -757,17 +757,17 @@ function prRender() {
         '<div style="padding:8px 12px;background:var(--surface2);border-top:0.5px solid var(--border);">' +
           '<span style="font-size:11px;color:var(--muted);">📍 ' + san(prData.address) + '</span>' +
         '</div>' +
-        '<div style="background:#1e3a5f;padding:12px 14px 14px;">' +
+        '<div style="background:var(--surface2);border-top:0.5px solid var(--border);padding:12px 14px 14px;">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
-            '<span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:rgba(255,255,255,0.50);">When we pay it off</span>' +
-            '<span style="font-family:var(--fh);font-size:13px;font-weight:700;color:#60a5fa;">' + payoffDate + '</span>' +
+            '<span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">When we pay it off</span>' +
+            '<span style="font-family:var(--fh);font-size:13px;font-weight:700;color:var(--accent);">' + payoffDate + '</span>' +
           '</div>' +
           '<div style="display:flex;gap:8px;">' +
             [['Manny', agesAtPayoff.manny], ['Rani', agesAtPayoff.rani], ['Noor', agesAtPayoff.noor], ['Veer', agesAtPayoff.veer]].map(([n,a]) =>
-              '<div style="flex:1;display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:8px 4px 7px;">' +
-                '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:rgba(255,255,255,0.55);margin-bottom:4px;">' + n + '</div>' +
-                '<div style="font-family:var(--fh);font-size:26px;font-weight:800;color:#fff;line-height:1;">' + a + '</div>' +
-                '<div style="font-size:10px;color:rgba(255,255,255,0.40);margin-top:3px;">yrs old</div>' +
+              '<div style="flex:1;display:flex;flex-direction:column;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 4px 7px;">' +
+                '<div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:4px;">' + n + '</div>' +
+                '<div style="font-family:var(--fh);font-size:26px;font-weight:800;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums;">' + a + '</div>' +
+                '<div style="font-size:10px;color:var(--muted);margin-top:3px;">yrs old</div>' +
               '</div>'
             ).join('') +
           '</div>' +
