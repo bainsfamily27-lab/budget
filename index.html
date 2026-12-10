@@ -447,7 +447,7 @@ const PT_DEFAULT = [
 ══════════════════════════════════════════════════════ */
 const PR_DEFAULT = {
   value:        1100000,
-  mortgage:     263367.83,
+  mortgage:     238367.83,
   rate:         3.93,
   payment:      3800,
   paymentDay:   15,
@@ -472,7 +472,7 @@ async function prLoad() {
     const woodstockMortgage = Math.abs(prData.mortgage - 500642.11) < 1;
     const woodstockRate     = Math.abs((prData.rate || 0) - 3.84) < 0.001;
     if (woodstockMortgage || (woodstockRate && prData.mortgage > 400000)) {
-      prData.mortgage   = 263367.83;
+      prData.mortgage   = 238367.83;
       prData.rate       = 3.93;
       prData.payment    = 3800;
       prData.renewRate  = 3.93;
@@ -480,7 +480,7 @@ async function prLoad() {
       await fbSet('budget/settings', { prData }); // persist fix to Firebase
     }
     // Also fix old stale default balance
-    if (prData.mortgage === 302562.68) prData.mortgage = 263367.83;
+    if (prData.mortgage === 302562.68 || prData.mortgage === 263367.83) prData.mortgage = 238367.83;
   } catch(e) {}
 }
 
