@@ -481,6 +481,12 @@ async function prLoad() {
     }
     // Also fix old stale default balance
     if (prData.mortgage === 302562.68 || prData.mortgage === 263367.83) prData.mortgage = 238367.83;
+    // One-time sync to actual RBC balance (Nov 15 2026): $238,367.83
+    if (prData.balanceSync !== 'rbc-2026-11-15') {
+      prData.mortgage    = 238367.83;
+      prData.balanceSync = 'rbc-2026-11-15';
+      await fbSet('budget/settings', { prData }); // persist so it sticks
+    }
   } catch(e) {}
 }
 
